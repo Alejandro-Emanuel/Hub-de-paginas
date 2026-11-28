@@ -10,10 +10,16 @@ import telaFundo from "../assets/BackLogin.png"
 interface LoginProps {
   IrParaCasdastro: () => void;
   IrParaCadastroAdm?: () => void;
+  IrParaRecuperarSenha?: () => void;
   SucessoLogin: (tipo: string) => void;
 }
 
-export function Login({ IrParaCasdastro, IrParaCadastroAdm, SucessoLogin }: LoginProps) {
+export function Login({
+  IrParaCasdastro,
+  IrParaCadastroAdm,
+  IrParaRecuperarSenha,
+  SucessoLogin,
+}: LoginProps) {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
@@ -105,12 +111,13 @@ export function Login({ IrParaCasdastro, IrParaCadastroAdm, SucessoLogin }: Logi
               onChange={(e) => setSenha(e.target.value)}
               className="w-full p-3.5 rounded-full bg-[#FAF9EE] outline-none text-base placeholder:text-gray-400"
             />
-            <a
-              href="#"
-              className="block text-right text-[10px] text-[#E08328] mt-1"
+            <button
+              type="button"
+              onClick={IrParaRecuperarSenha}
+              className="block ml-auto text-[10px] text-[#E08328] font-bold mt-1 hover:underline"
             >
               Esqueceu sua senha?
-            </a>
+            </button>
           </div>
 
           {erro && (

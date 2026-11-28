@@ -2,6 +2,7 @@ export type Tela =
   | "login"
   | "cadastro"
   | "cadastroAdm"
+  | "recuperarSenha"
   | "dashboardAdm"
   | "dashboardUsuario"
   | "cadastrarLivros"

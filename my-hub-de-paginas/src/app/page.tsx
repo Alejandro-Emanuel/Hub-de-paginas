@@ -14,6 +14,7 @@ import { Multas } from "@/telas/Multas";
 import { MultasUsuario } from "@/telas/MultasUsuario";
 import { Help } from "@/telas/help";
 import { Relatorios } from "@/telas/relatorios";
+import { RecuperarSenha } from "@/telas/recuperarSenha";
 import { Tela } from "@/utils/telas";
 
 
@@ -91,6 +92,10 @@ export default function Home() {
     );
   }
 
+    if (tela === "recuperarSenha") {
+    return <RecuperarSenha IrParaLogin={Sair} />;
+  }
+  
   if (tela === "multas") {
     return <Multas Voltar={Voltar} IrPara={IrPara} />;
   }
@@ -107,10 +112,11 @@ export default function Home() {
     return <Relatorios Voltar={Voltar} IrPara={IrPara} />;
   }
 
-    return (
+      return (
     <Login
       IrParaCasdastro={() => IrPara("cadastro")}
       IrParaCadastroAdm={() => IrPara("cadastroAdm")}
+      IrParaRecuperarSenha={() => IrPara("recuperarSenha")}
       SucessoLogin={(tipo) =>
         IrPara(tipo === "adm" ? "dashboardAdm" : "dashboardUsuario")
       }
