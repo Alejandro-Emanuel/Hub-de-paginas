@@ -33,7 +33,7 @@ interface Livro {
   categoria: string;
   editora: string;
   ano: number;
-  disponivel?: boolean; // se a API ainda não manda, o botão Reservar fica liberado
+  disponivel?: boolean; 
 }
 
 interface DashboardUsuarioData {
@@ -169,7 +169,7 @@ export function DashboardUsuario({ onLogout, IrPara }: DashboardUsuarioProps) {
       className="min-h-screen bg-[#C5CBB0] flex gap-6 p-6"
       style={{ backgroundImage: `url(${telaFundo.src})` }}
     >
-      {/* Barra lateral — igual à do administrador e do histórico */}
+      
       <BarraLateral.Root>
         <Image
           src={perfil}
@@ -337,7 +337,7 @@ export function DashboardUsuario({ onLogout, IrPara }: DashboardUsuarioProps) {
         </section>
       </main>
 
-      {/* Detalhes do livro */}
+      
       {livroSelecionado && (
         <div
           role="dialog"

@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 
 export async function obterMétricasDashboard() {
   try {
-    // Executa todas as contagens em paralelo no banco
+   
     const [
       totalLivros,
       totalEmprestimosAtivos,

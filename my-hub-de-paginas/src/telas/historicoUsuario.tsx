@@ -24,15 +24,15 @@ interface HistoricoUsuarioProps {
   IrPara: (tela: TelaUsuario) => void;
 }
 
-// Formato devolvido por /api/historico-usuario
+
 interface LivroHistorico {
   id: number;
   titulo: string;
   autor: string;
   categoria: string;
-  dataEmprestimo: string; // yyyy-mm-dd
-  dataPrevistaDevolucao: string; // yyyy-mm-dd
-  dataDevolucao: string | null; // yyyy-mm-dd ou null
+  dataEmprestimo: string; 
+  dataPrevistaDevolucao: string; 
+  dataDevolucao: string | null; 
   status: "Devolvido" | "Atrasado" | "Em andamento";
 }
 
@@ -42,7 +42,7 @@ const corStatus: Record<LivroHistorico["status"], string> = {
   Atrasado: "bg-[#F2CFC7] text-[#9A3A2A]",
 };
 
-// "2026-10-05" -> "05/10/2026" (sem new Date, para evitar problema de fuso)
+
 function formatarData(iso: string | null) {
   if (!iso) return "—";
   const [ano, mes, dia] = iso.split("-");
@@ -123,7 +123,7 @@ export function HistoricoUsuario({ onLogout, IrPara }: HistoricoUsuarioProps) {
       className="min-h-screen bg-[#C5CBB0] flex gap-6 p-6"
       style={{ backgroundImage: `url(${telaFundo.src})` }}
     >
-      {/* Barra lateral — mesmo componente do administrador */}
+      
       <BarraLateral.Root>
         <Image
           src={perfil}
@@ -183,7 +183,7 @@ export function HistoricoUsuario({ onLogout, IrPara }: HistoricoUsuarioProps) {
           </span>
         </div>
 
-        {/* Lista */}
+        
         <section className="flex-1 rounded-4xl bg-[#FFF8E1] shadow-lg p-6 sm:p-8">
           {carregando ? (
             <p className="py-16 text-center font-serif italic text-[#68745e]">
@@ -208,7 +208,7 @@ export function HistoricoUsuario({ onLogout, IrPara }: HistoricoUsuarioProps) {
                     onClick={() => setLivroSelecionado(livro)}
                     className="w-full flex items-center gap-4 rounded-3xl bg-[#F8F5E4] p-4 text-left shadow-sm hover:shadow-md hover:-translate-y-0.5 transition cursor-pointer"
                   >
-                    {/* Capa */}
+                   
                     <div className="relative w-16 h-22 shrink-0 rounded-[10px] border-[3px] border-[#241916] bg-linear-to-br from-[#96735d] to-[#38251f] shadow-md flex items-center justify-center overflow-hidden">
                       <div className="absolute inset-1 border border-[#c3a58b]/60 rounded-sm" />
                       <span className="text-2xl text-[#dfc6a7]">⚝</span>
@@ -242,7 +242,7 @@ export function HistoricoUsuario({ onLogout, IrPara }: HistoricoUsuarioProps) {
         </section>
       </main>
 
-      {/* Detalhes */}
+      
       {livroSelecionado && (
         <div
           role="dialog"

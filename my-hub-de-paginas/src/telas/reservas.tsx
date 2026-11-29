@@ -15,10 +15,10 @@ import renovacaoIcone from "../assets/iconeCards/Renovacao.png";
 import ajudaIcon from "@/assets/iconeCards/interrogaçãoIcon.png";
 import retornarIcon from "../assets/iconeCards/Log out.png";
 
-// ---- Regras que você pode ajustar ----------------------------------------
-const LIMITE_RENOVACOES = 2; // só vale se a API mandar "renovacoes" no empréstimo
-const DIAS_POR_RENOVACAO = 7; // o backend atual soma 7 dias
-// ---------------------------------------------------------------------------
+
+const LIMITE_RENOVACOES = 2; 
+const DIAS_POR_RENOVACAO = 7; 
+
 
 type StatusLivro = "Disponível" | "Emprestado" | "Reservado";
 
@@ -29,7 +29,7 @@ interface Livro {
   editora: string;
   ano: number;
   genero: string;
-  disponivel?: boolean; // se a API ainda não manda, a tela libera o botão Reservar
+  disponivel?: boolean; 
   status?: StatusLivro;
 }
 
@@ -41,24 +41,24 @@ interface LivroExterno {
   capa: string | null;
 }
 
-// Formato esperado de GET /api/reservas
+
 interface Reserva {
   id: number;
   livro: string;
   autor: string;
-  dataReserva: string; // yyyy-mm-dd
-  disponivel: boolean; // true = já pode retirar
-  usuario?: string; // só vem para o administrador
+  dataReserva: string; 
+  disponivel: boolean; 
+  usuario?: string; 
 }
 
-// Formato que /api/meusEmprestimos já devolve
+
 interface MeuEmprestimo {
   id: number;
   data_emprestimo: string;
   data_prevista_devolucao: string;
   cadastro_livro: { nome: string; nome_do_autor: string };
   devolucao: { id: number } | null;
-  renovacoes?: number; // opcional: quantas vezes já foi renovado
+  renovacoes?: number; 
 }
 
 type Painel = "buscar" | "reservas" | "renovacao" | null;
@@ -89,28 +89,28 @@ function corStatusLivro(status: StatusLivro): string {
 }
 
 export function Reservas({ Voltar, IrParaAjuda }: ReservasProps) {
-  // Só muda o que aparece na tela; a regra de verdade fica no backend
+  
   const [ehAdmin] = useState(() => tipoDoToken() === "adm");
 
   const [painel, setPainel] = useState<Painel>(null);
   const [aviso, setAviso] = useState<Aviso | null>(null);
   const [ocupado, setOcupado] = useState<number | null>(null);
-  const [versao, setVersao] = useState(0); // aumenta para recarregar as listas
+  const [versao, setVersao] = useState(0); 
 
-  // Buscar livros
+  
   const [busca, setBusca] = useState("");
   const [livros, setLivros] = useState<Livro[]>([]);
   const [externos, setExternos] = useState<LivroExterno[]>([]);
   const [erroBusca, setErroBusca] = useState("");
   const [avisosLivro, setAvisosLivro] = useState<Record<number, Aviso>>({});
 
-  // Reservas e renovação
+
   const [reservas, setReservas] = useState<Reserva[]>([]);
   const [emprestimos, setEmprestimos] = useState<MeuEmprestimo[]>([]);
   const [carregando, setCarregando] = useState(false);
   const [erroLista, setErroLista] = useState("");
 
-  // Busca de livros: roda com o painel aberto e quando o texto muda
+  
   useEffect(() => {
     if (painel !== "buscar") return;
 
@@ -130,7 +130,7 @@ export function Reservas({ Voltar, IrParaAjuda }: ReservasProps) {
         if (!cancelado) setErroBusca("Não foi possível carregar os livros.");
       }
 
-      // 2) Livros externos (Open Library). Se falhar, a lista fica vazia.
+      
       try {
         const resExt = await fetch(
           `/api/livros/externo?busca=${encodeURIComponent(busca)}`,
@@ -152,7 +152,7 @@ export function Reservas({ Voltar, IrParaAjuda }: ReservasProps) {
     };
   }, [painel, busca, versao]);
 
-  // Lista de reservas (do usuário, ou de todos se for administrador)
+  
   useEffect(() => {
     if (painel !== "reservas") return;
 
@@ -180,7 +180,7 @@ export function Reservas({ Voltar, IrParaAjuda }: ReservasProps) {
     };
   }, [painel, versao]);
 
-  // Empréstimos do usuário, para renovar
+  
   useEffect(() => {
     if (painel !== "renovacao") return;
 
@@ -321,7 +321,7 @@ export function Reservas({ Voltar, IrParaAjuda }: ReservasProps) {
         <Titulo>Reservas</Titulo>
 
         <div className="flex flex-1 flex-col md:flex-row gap-8">
-          {/* Coluna dos cartões */}
+          
           <div className="flex md:flex-col gap-6 md:justify-around">
             <CardIcone.Root onClick={() => abrirPainel("buscar")}>
               <Image
@@ -355,7 +355,7 @@ export function Reservas({ Voltar, IrParaAjuda }: ReservasProps) {
             )}
           </div>
 
-          {/* Painel da direita */}
+          
           <section className="flex-1 min-w-0 bg-[#FFF8E1] text-[#4A5546] rounded-4xl shadow-lg p-6 min-h-96 max-h-[75vh] overflow-y-auto flex flex-col gap-4">
             {painel === null && (
               <p className="m-auto text-center font-serif italic">
@@ -372,7 +372,7 @@ export function Reservas({ Voltar, IrParaAjuda }: ReservasProps) {
               </p>
             )}
 
-            {/* ---------------------- BUSCAR LIVROS ---------------------- */}
+            
             {painel === "buscar" && (
               <>
                 <input
@@ -501,7 +501,7 @@ export function Reservas({ Voltar, IrParaAjuda }: ReservasProps) {
               </>
             )}
 
-            {/* ------------------------ RESERVAS ------------------------- */}
+            
             {painel === "reservas" &&
               (carregando ? (
                 <p className="m-auto text-center font-serif italic">
@@ -570,7 +570,7 @@ export function Reservas({ Voltar, IrParaAjuda }: ReservasProps) {
                 </ul>
               ))}
 
-            {/* ------------------------ RENOVAÇÃO ------------------------ */}
+            
             {painel === "renovacao" &&
               (carregando ? (
                 <p className="m-auto text-center font-serif italic">

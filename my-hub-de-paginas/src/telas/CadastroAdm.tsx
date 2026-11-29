@@ -10,8 +10,7 @@ interface CadastroAdmProps {
   SucessoLogin: (tipo: string) => void;
 }
 
-// Troque para false se a proteção for só por sessão (admin já logado)
-// e você não quiser pedir o código de acesso no formulário.
+
 const EXIGIR_CHAVE_ACESSO = true;
 
 const estiloInput =
@@ -56,8 +55,7 @@ export function CadastroAdm({ IrParaLogin, SucessoLogin }: CadastroAdmProps) {
     setCarregando(true);
 
     try {
-      // Se já existir um administrador logado, o token vai junto
-      // (útil caso a API também aceite a proteção por sessão).
+     
       const tokenAtual = localStorage.getItem("token");
 
       const resposta = await fetch("/api/auth/cadastro-adm", {
@@ -81,8 +79,7 @@ export function CadastroAdm({ IrParaLogin, SucessoLogin }: CadastroAdmProps) {
         return;
       }
 
-      // Um admin que já estava logado cadastrando um colega
-      // continua na própria sessão, sem trocar de conta.
+      
       if (tokenAtual) {
         setSucesso("Administrador cadastrado com sucesso!");
         setNome("");
@@ -93,7 +90,7 @@ export function CadastroAdm({ IrParaLogin, SucessoLogin }: CadastroAdmProps) {
         return;
       }
 
-      // Cadastro bem-sucedido: entra automaticamente com a conta nova
+    
       const respostaLogin = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

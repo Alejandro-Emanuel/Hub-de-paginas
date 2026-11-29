@@ -18,7 +18,7 @@ type Multa = {
   livro: string;
   motivo: string;
   valor: number;
-  vencimento: string; // yyyy-mm-dd
+  vencimento: string; 
   status: StatusMulta;
 };
 
@@ -58,7 +58,7 @@ export function Multas({ Voltar, IrPara }: MultasProps) {
   } | null>(null);
   const [ocupado, setOcupado] = useState<number | null>(null);
 
-  // Carrega as multas ao abrir a tela
+  
   useEffect(() => {
     let cancelado = false;
 
@@ -113,7 +113,7 @@ export function Multas({ Voltar, IrPara }: MultasProps) {
     });
   }, [multas, pesquisa, filtro]);
 
-  // Atualiza o status da multa (Paga ou Cancelada) via backend
+  
   async function atualizarStatus(id: number, status: StatusMulta) {
     setOcupado(id);
     setAviso(null);
@@ -212,7 +212,7 @@ export function Multas({ Voltar, IrPara }: MultasProps) {
       <main className="flex-1 min-w-0 flex flex-col gap-6">
         <Titulo>Multas</Titulo>
 
-        {/* Resumo */}
+        
         <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
           <article className="rounded-4xl bg-[#FFF8E1] text-[#4A5546] shadow-lg p-6">
             <p className="font-serif italic font-bold text-sm text-[#64715e]">
@@ -253,7 +253,7 @@ export function Multas({ Voltar, IrPara }: MultasProps) {
           </article>
         </section>
 
-        {/* Lista */}
+       
         <section className="flex-1 rounded-4xl bg-[#FFF8E1] text-[#4A5546] shadow-lg p-6 sm:p-8 flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-3">
             <input
@@ -395,7 +395,7 @@ export function Multas({ Voltar, IrPara }: MultasProps) {
         </section>
       </main>
 
-      {/* Detalhes */}
+      
       {multaSelecionada && (
         <div
           role="dialog"

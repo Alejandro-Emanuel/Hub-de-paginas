@@ -9,16 +9,16 @@ interface RecuperarSenhaProps {
 
 type Etapa = "email" | "codigo" | "sucesso";
 
-// ---- Regras que você pode ajustar ----------------------------------------
-const TAMANHO_CODIGO = 6; // quantidade de dígitos do código enviado por e-mail
+
+const TAMANHO_CODIGO = 6; 
 const TAMANHO_MIN_SENHA = 6;
 const SEGUNDOS_PARA_REENVIAR = 60;
-// ---------------------------------------------------------------------------
+
 
 const estiloInput =
   "w-full p-3.5 rounded-full bg-[#FAF9EE] outline-none text-base placeholder:text-gray-400 focus:ring-2 focus:ring-[#4E5C4E]";
 
-// Chamada simples, sem token: o usuário ainda não está logado
+
 async function enviar(url: string, corpo: object) {
   const resposta = await fetch(url, {
     method: "POST",
@@ -76,9 +76,9 @@ export function RecuperarSenha({ IrParaLogin }: RecuperarSenhaProps) {
   const [erro, setErro] = useState("");
   const [aviso, setAviso] = useState("");
   const [carregando, setCarregando] = useState(false);
-  const [segundos, setSegundos] = useState(0); // contagem para poder reenviar
+  const [segundos, setSegundos] = useState(0); 
 
-  // Contagem regressiva do botão "Reenviar código"
+  
   useEffect(() => {
     if (segundos <= 0) return;
     const timer = setTimeout(() => setSegundos((s) => s - 1), 1000);
@@ -170,7 +170,7 @@ export function RecuperarSenha({ IrParaLogin }: RecuperarSenhaProps) {
         return;
       }
 
-      // Não deixa a senha digitada na memória da tela
+     
       setNovaSenha("");
       setConfirmar("");
       setCodigo("");
@@ -231,7 +231,7 @@ export function RecuperarSenha({ IrParaLogin }: RecuperarSenhaProps) {
           )}
         </div>
 
-        {/* Indicador de etapas */}
+       
         {etapa !== "sucesso" && (
           <ol
             className="flex items-center gap-2 mb-4 text-[11px] font-semibold"
@@ -280,7 +280,7 @@ export function RecuperarSenha({ IrParaLogin }: RecuperarSenhaProps) {
           {titulos[etapa].subtitulo}
         </p>
 
-        {/* ----------------------- ETAPA 1: E-MAIL ----------------------- */}
+   
         {etapa === "email" && (
           <form
             className="w-full flex flex-col gap-5 text-sm font-semibold"
@@ -321,7 +321,7 @@ export function RecuperarSenha({ IrParaLogin }: RecuperarSenhaProps) {
           </form>
         )}
 
-        {/* --------------------- ETAPA 2: CÓDIGO + SENHA --------------------- */}
+  
         {etapa === "codigo" && (
           <form
             className="w-full flex flex-col gap-5 text-sm font-semibold"
@@ -452,7 +452,7 @@ export function RecuperarSenha({ IrParaLogin }: RecuperarSenhaProps) {
           </form>
         )}
 
-        {/* ------------------------- ETAPA 3: SUCESSO ------------------------- */}
+        
         {etapa === "sucesso" && (
           <button
             type="button"

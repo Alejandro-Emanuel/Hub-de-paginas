@@ -107,7 +107,7 @@ export async function criarReserva({ livroId, perfilId }: CriarReservaInput) {
       throw new Error("Livro não encontrado.");
     }
 
-    // Impede reserva se o usuário tiver multa pendente
+    
     const multaPendente = await tx.multa.findFirst({
       where: {
         status: "Pendente",
@@ -126,7 +126,7 @@ export async function criarReserva({ livroId, perfilId }: CriarReservaInput) {
       );
     }
 
-    // Impede reservar um livro que o próprio usuário já está com ele emprestado
+    
     const jaEstaComUsuario = livro.emprestimo.some(
       (emp) => emp.usuario_id === usuario.id,
     );
@@ -134,7 +134,7 @@ export async function criarReserva({ livroId, perfilId }: CriarReservaInput) {
       throw new Error("Você já possui um empréstimo ativo deste livro.");
     }
 
-    // Impede reserva duplicada do mesmo usuário para o mesmo livro
+    
     const jaReservou = livro.reserva.some(
       (res) => res.usuario_id === usuario.id,
     );
@@ -148,7 +148,7 @@ export async function criarReserva({ livroId, perfilId }: CriarReservaInput) {
       data: {
         usuario_id: usuario.id,
         livro_id: livro.id,
-        // Se não há empréstimo ativo e ninguém já pegou a vaga, pode nascer false ou true conforme sua regra
+      
         disponivel: !emprestadoParaOutro && livro.reserva.length === 0 ? false : false,
       },
       include: {

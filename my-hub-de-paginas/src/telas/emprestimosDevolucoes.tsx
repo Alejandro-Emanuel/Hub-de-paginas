@@ -23,12 +23,11 @@ interface EmprestimosDevolucoesProps {
   IrPara: (tela: Tela) => void;
 }
 
-// ---- Regras que você pode ajustar ----------------------------------------
+
 const PRAZOS_EM_DIAS = [7, 14, 21];
 const PRAZO_PADRAO = 14;
-// ---------------------------------------------------------------------------
 
-// Formatos que a tela espera receber da API (veja a lista no final da resposta)
+
 interface UsuarioBusca {
   id: number;
   nome: string;
@@ -39,7 +38,7 @@ interface LivroBusca {
   id: number;
   nome: string;
   nome_do_autor: string;
-  disponivel?: boolean; // se a API ainda não manda, a tela libera o livro
+  disponivel?: boolean; 
 }
 
 interface MultaInfo {
@@ -52,9 +51,9 @@ interface EmprestimoAdm {
   id: number;
   usuario: string;
   livro: string;
-  dataEmprestimo: string; // yyyy-mm-dd
-  dataPrevistaDevolucao: string; // yyyy-mm-dd
-  dataDevolucao: string | null; // yyyy-mm-dd ou null enquanto não devolveu
+  dataEmprestimo: string; 
+  dataPrevistaDevolucao: string; 
+  dataDevolucao: string | null; 
   multa?: MultaInfo | null;
 }
 
@@ -97,7 +96,6 @@ export function EmprestimosDevolucoes({
 }: EmprestimosDevolucoesProps) {
   const [painel, setPainel] = useState<Painel>(null);
 
-  // ----- Registrar empréstimo -----
   const [buscaUsuario, setBuscaUsuario] = useState("");
   const [usuarios, setUsuarios] = useState<UsuarioBusca[]>([]);
   const [usuarioSel, setUsuarioSel] = useState<UsuarioBusca | null>(null);
@@ -108,18 +106,18 @@ export function EmprestimosDevolucoes({
   const [enviando, setEnviando] = useState(false);
   const [avisoNovo, setAvisoNovo] = useState<Aviso>(null);
 
-  // ----- Devoluções -----
+  
   const [lista, setLista] = useState<EmprestimoAdm[]>([]);
   const [carregando, setCarregando] = useState(false);
   const [erroLista, setErroLista] = useState("");
-  const [versao, setVersao] = useState(0); // aumenta para recarregar a lista
+  const [versao, setVersao] = useState(0);
   const [filtro, setFiltro] = useState<"Todos" | Situacao>("Todos");
   const [pesquisa, setPesquisa] = useState("");
   const [confirmando, setConfirmando] = useState<EmprestimoAdm | null>(null);
   const [enviandoDev, setEnviandoDev] = useState(false);
   const [avisoDev, setAvisoDev] = useState<Aviso>(null);
 
-  // Busca de usuários (só enquanto nenhum foi escolhido)
+ 
   useEffect(() => {
     if (painel !== "novo" || usuarioSel) return;
     let cancelado = false;
@@ -141,7 +139,7 @@ export function EmprestimosDevolucoes({
     };
   }, [painel, buscaUsuario, usuarioSel]);
 
-  // Busca de livros (só enquanto nenhum foi escolhido)
+  
   useEffect(() => {
     if (painel !== "novo" || livroSel) return;
     let cancelado = false;
@@ -163,7 +161,7 @@ export function EmprestimosDevolucoes({
     };
   }, [painel, buscaLivro, livroSel]);
 
-  // Lista de empréstimos
+
   useEffect(() => {
     if (painel !== "devolucoes") return;
     let cancelado = false;
@@ -320,7 +318,7 @@ export function EmprestimosDevolucoes({
               </p>
             )}
 
-            {/* ------------------ REGISTRAR EMPRÉSTIMO ------------------ */}
+
             {painel === "novo" && (
               <>
                 <h2 className="font-serif italic font-bold text-lg">
@@ -340,7 +338,7 @@ export function EmprestimosDevolucoes({
                   </p>
                 )}
 
-                {/* 1. Usuário */}
+              
                 <div className="flex flex-col gap-2">
                   <p className="font-serif italic font-bold text-sm">
                     1. Usuário
@@ -506,7 +504,7 @@ export function EmprestimosDevolucoes({
               </>
             )}
 
-            {/* ------------------------ DEVOLUÇÕES ------------------------ */}
+            
             {painel === "devolucoes" && (
               <>
                 <h2 className="font-serif italic font-bold text-lg">
@@ -646,7 +644,7 @@ export function EmprestimosDevolucoes({
         </div>
       </main>
 
-      {/* Confirmação de devolução */}
+     
       {confirmando && (
         <div
           role="dialog"

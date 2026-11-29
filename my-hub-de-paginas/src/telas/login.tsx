@@ -52,12 +52,12 @@ export function Login({
         return;
       }
 
-      // Salva o token retornado pelo backend
+      
       if (data.token) {
         localStorage.setItem("token", data.token);
       }
 
-      // Executa a função de sucesso para avançar a tela
+      
       SucessoLogin(data.tipo);
     } catch (erro) {
       console.error("Erro depois do login:", erro);

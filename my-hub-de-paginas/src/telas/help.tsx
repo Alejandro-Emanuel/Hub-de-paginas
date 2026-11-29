@@ -106,13 +106,13 @@ export function Help({ Voltar }: AjudaProps) {
           </svg>
         </div>
  
-        {/* Cartão grande de Ajuda */}
+        
         <section className="flex-1 bg-[#FFF8E1] text-[#4A5546] rounded-4xl shadow-lg p-8 flex flex-col items-center justify-between gap-8">
           <h1 className="font-serif italic font-bold tracking-[0.3em]">
             Ajuda
           </h1>
  
-          {/* Cartão de contato */}
+         
           <div className="w-full max-w-lg bg-[#FFFBEA] rounded-[40px] shadow-md px-8 py-10 text-center font-serif italic font-bold tracking-widest">
             <p>Número para contato: {telefone}</p>
  

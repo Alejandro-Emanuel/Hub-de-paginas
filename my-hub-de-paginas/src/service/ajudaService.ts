@@ -1,11 +1,11 @@
 import { prisma } from "@/lib/prisma";
 
 export async function buscarInformacoesAjuda() {
-  // Busca o primeiro registro de configuração cadastrado
+  
   const configuracaoAjuda = prisma.configuracaoAjuda;
   let config = await configuracaoAjuda.findFirst();
   
-  // Se não existir nenhum, cria um padrão automaticamente no banco
+  
   if (!config) {
     config = await configuracaoAjuda.create({
       data: {

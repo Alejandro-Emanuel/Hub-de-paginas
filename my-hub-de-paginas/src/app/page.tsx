@@ -35,7 +35,7 @@ export default function Home() {
     setHistorico(historico.slice(0, -1));
   }
 
-  // Sai da aplicação, removendo o token e limpando o histórico
+  
   function Sair() {
     localStorage.removeItem("token");
     setHistorico([]);

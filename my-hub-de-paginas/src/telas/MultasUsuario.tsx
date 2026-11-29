@@ -27,21 +27,21 @@ interface MultasUsuarioProps {
   IrPara: (tela: TelaUsuario) => void;
 }
 
-// Formato devolvido por /api/multas-usuario
+
 interface MultaUsuario {
   id: number;
   livro: string;
   autor: string;
   motivo: string;
   valor: number;
-  dataPrevistaDevolucao: string; // yyyy-mm-dd
-  dataDevolucao: string; // yyyy-mm-dd
+  dataPrevistaDevolucao: string; 
+  dataDevolucao: string; 
   status: "Pendente" | "Paga";
 }
 
 type Aba = "Pendente" | "Paga";
 
-// Empréstimo em andamento que já passou do prazo (a multa ainda não foi lançada)
+
 interface Atraso {
   id: number;
   livro: string;
@@ -50,7 +50,7 @@ interface Atraso {
   estimativa: number;
 }
 
-// Formato que /api/meusEmprestimos já devolve
+
 interface MeuEmprestimo {
   id: number;
   data_prevista_devolucao: string;
@@ -61,7 +61,7 @@ interface MeuEmprestimo {
 const moeda = (valor: number) =>
   valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-// "2026-10-05" -> "05/10/2026" (sem new Date, para evitar problema de fuso)
+
 function formatarData(iso: string) {
   const [ano, mes, dia] = iso.split("-");
   return `${dia}/${mes}/${ano}`;
@@ -74,8 +74,7 @@ export function MultasUsuario({ onLogout, IrPara }: MultasUsuarioProps) {
   const [aba, setAba] = useState<Aba>("Pendente");
   const [atrasados, setAtrasados] = useState<Atraso[]>([]);
 
-  // Empréstimos atrasados: a multa só é lançada na devolução, então aqui
-  // o aluno vê o aviso e uma estimativa do valor até hoje.
+  
   useEffect(() => {
     let cancelado = false;
 
@@ -100,7 +99,7 @@ export function MultasUsuario({ onLogout, IrPara }: MultasUsuarioProps) {
         );
       })
       .catch(() => {
-        // sem aviso de atraso se não der para carregar; o resto da tela segue normal
+
       });
 
     return () => {
@@ -255,7 +254,7 @@ export function MultasUsuario({ onLogout, IrPara }: MultasUsuarioProps) {
           </div>
         </div>
 
-        {/* Empréstimos em atraso (a multa ainda não foi lançada) */}
+       
         {atrasados.length > 0 && (
           <section
             aria-label="Empréstimos em atraso"
@@ -298,7 +297,7 @@ export function MultasUsuario({ onLogout, IrPara }: MultasUsuarioProps) {
           </section>
         )}
 
-        {/* Lista */}
+        
         <section className="flex-1 rounded-4xl bg-[#FFF8E1] shadow-lg p-6 sm:p-8">
           <div
             role="tablist"

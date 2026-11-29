@@ -7,7 +7,7 @@ const STATUS_VALIDOS: StatusMulta[] = ["Pendente", "Paga", "Cancelada"];
 function podeTransicionar(atual: StatusMulta, proximo: StatusMulta): boolean {
   if (atual === proximo) return true;
   if (atual === "Pendente") return proximo === "Paga" || proximo === "Cancelada";
-  // Impede reabrir multa já paga ou cancelada
+
   return false;
 }
 

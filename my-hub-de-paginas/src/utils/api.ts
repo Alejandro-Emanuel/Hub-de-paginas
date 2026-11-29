@@ -1,11 +1,10 @@
-// Ajudantes de front-end para falar com a API usando o token do login.
+
 
 export function lerToken() {
   return typeof window === "undefined" ? null : localStorage.getItem("token");
 }
 
-// Só para decidir o que MOSTRAR na tela (ex.: botões de admin).
-// A segurança de verdade precisa ser feita no backend.
+
 export function tipoDoToken(): string | null {
   const token = lerToken();
   if (!token) return null;
@@ -18,8 +17,7 @@ export function tipoDoToken(): string | null {
   }
 }
 
-// Faz a chamada, já com o token, e devolve o JSON.
-// Se der erro, lança uma Error com a mensagem que a API mandou.
+
 export async function chamarApi<T>(
   url: string,
   opcoes: Omit<RequestInit, "headers"> = {},

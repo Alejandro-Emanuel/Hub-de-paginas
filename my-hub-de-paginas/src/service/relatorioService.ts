@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 
 export async function buscarRelatoriosUnificados() {
-  // Buscar dados das tabelas reais do banco
+ 
   const [emprestimosDB, reservasDB, multasDB] = await Promise.all([
     prisma.emprestimo.findMany({
       include: {

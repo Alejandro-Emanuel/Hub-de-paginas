@@ -31,7 +31,7 @@ export function CadastrarLivros({ Voltar, Ajuda, Reservas }: CadastrarLivrosProp
     setErro("");
     setSucesso("");
 
-    // Validação alinhada com a API (título, editora, ano e gênero obrigatórios)
+   
     if (!titulo || !editora || !ano || !genero) {
       setErro("Preencha todos os campos obrigatórios.");
       return;
@@ -57,7 +57,7 @@ export function CadastrarLivros({ Voltar, Ajuda, Reservas }: CadastrarLivrosProp
 
       setSucesso("Livro cadastrado com sucesso!");
       
-      // Limpa os campos do formulário após o sucesso
+      
       setTitulo("");
       setAutor("");
       setEditora("");

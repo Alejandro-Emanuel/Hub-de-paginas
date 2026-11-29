@@ -20,7 +20,7 @@ interface Registro {
   tipo: Exclude<TipoRelatorio, "todos">;
   descricao: string;
   responsavel: string;
-  data: string; // yyyy-mm-dd
+  data: string; 
   status: string;
 }
 
@@ -31,7 +31,7 @@ const nomesTipo: Record<TipoRelatorio, string> = {
   multas: "Multas",
 };
 
-// Cores do selo de status (qualquer status desconhecido usa a cor neutra)
+
 function corStatus(status: string) {
   if (["Devolvido", "Paga", "Confirmada"].includes(status)) {
     return "bg-[#DDE8CF] text-[#4B6B3A]";
@@ -57,7 +57,7 @@ export function Relatorios({ Voltar, IrPara }: RelatoriosProps) {
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(true);
 
-  // Busca os dados da API ao abrir a tela
+  
   useEffect(() => {
     let cancelado = false;
 
@@ -191,7 +191,7 @@ export function Relatorios({ Voltar, IrPara }: RelatoriosProps) {
           </article>
         </section>
 
-        {/* Filtros */}
+        
         <section className="rounded-4xl bg-[#FFF8E1] text-[#4A5546] shadow-lg p-6 sm:p-8">
           <h2 className="font-serif italic font-bold text-lg">
             Consultar relatórios
